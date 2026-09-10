@@ -613,16 +613,18 @@ function goGB(id, n) {
     for (var i = 0; i < total; i++) {
         if (imgs[i].classList.contains('active')) { cur = i; break; }
     }
-    var next;
-    if (n >= 0 && n < total) { next = n; }
-    else { next = (cur + n + total) % total; }
+        var next;
+    if (n === 'next') { next = (cur + 1) % total; }
+    else if (n === 'prev') { next = (cur - 1 + total) % total; }
+    else if (typeof n === 'number' && n >= 0 && n < total) { next = n; }
+    else { next = (cur + (typeof n === 'number' ? n : 1) + total) % total; }
     imgs[cur].classList.remove('active');
     dots[cur].classList.remove('active');
     imgs[next].classList.add('active');
     dots[next].classList.add('active');
     var t = timers[id];
     if (t) { clearInterval(t); }
-    timers[id] = setInterval(function() { goGB(id, 1); }, 3500);
+    timers[id] = setInterval(function() { goGB(id, 'next'); }, 3500);
 }
 document.addEventListener('DOMContentLoaded', function() {
     // Preload all carousel images so transitions never show blank
@@ -631,12 +633,12 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     document.querySelectorAll('.gb-carousel').forEach(function(c) {
         if (timers[c.id]) return;
-        timers[c.id] = setInterval(function() { goGB(c.id, 1); }, 3500);
+        timers[c.id] = setInterval(function() { goGB(c.id, 'next'); }, 3500);
         c.addEventListener('mouseenter', function() {
             if (timers[c.id]) { clearInterval(timers[c.id]); timers[c.id] = null; }
         });
         c.addEventListener('mouseleave', function() {
-            if (!timers[c.id]) { timers[c.id] = setInterval(function() { goGB(c.id, 1); }, 3500); }
+            if (!timers[c.id]) { timers[c.id] = setInterval(function() { goGB(c.id, 'next'); }, 3500); }
         });
     });
 });
