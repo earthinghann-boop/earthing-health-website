@@ -1342,7 +1342,11 @@ function initHomepageCarousel(id) {
     var timer = null;
     el.addEventListener("mouseenter", function() { clearInterval(timer); });
     el.addEventListener("mouseleave", function() {
-        timer = setInterval(function() { window["moveProductSlide_" + id](1); }, 3500);
+        clearInterval(timer);
+        timer = setInterval(function() {
+            var cur = Array.from(slides).findIndex(function(s){ return s.classList.contains("active"); });
+            window["goProductSlide_" + id]((cur + 1) % slides.length);
+        }, 3500);
     });
     el.dispatchEvent(new Event("mouseleave"));
 }
