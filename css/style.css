@@ -1134,7 +1134,8 @@ ul {
     aspect-ratio: 4 / 3;
 }
 
-.carousel-slide {
+.carousel-slide,
+.carousel-img {
     position: absolute;
     top: 0;
     left: 0;
@@ -1146,7 +1147,8 @@ ul {
     transition: opacity 0.5s ease-in-out;
 }
 
-.carousel-slide.active {
+.carousel-slide.active,
+.carousel-img.active {
     opacity: 1;
 }
 
@@ -1437,7 +1439,7 @@ ul {
 
 
 /* Homepage product image zoom on hover */
-.product-image .carousel-img { transition: transform 0.5s ease !important; }
+.product-image .carousel-img { object-position: center; transition: opacity 0.5s ease-in-out, transform 0.5s ease; }
 .product-image:hover .carousel-img.active { transform: scale(1.05); }
 .product-image a { display: block; overflow: hidden; }
 
